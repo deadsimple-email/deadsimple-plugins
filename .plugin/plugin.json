@@ -1,0 +1,16 @@
+{
+  "name": "deadsimple-email",
+  "version": "0.1.0",
+  "description": "Email API for AI agents. Create agent-owned inboxes, send and receive email, follow threads, and extract verification codes — 14 tools over one hosted MCP server.",
+  "author": {
+    "name": "Dead Simple Email",
+    "email": "hello@deadsimple.email",
+    "url": "https://deadsimple.email"
+  },
+  "homepage": "https://deadsimple.email",
+  "repository": "https://github.com/deadsimple-email/deadsimple-plugins",
+  "license": "MIT",
+  "keywords": ["email", "inbox", "mcp", "ai-agent", "email-api", "verification-codes", "webhooks"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

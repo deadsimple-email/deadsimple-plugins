@@ -1,0 +1,16 @@
+{
+  "name": "deadsimple-email",
+  "owner": {
+    "name": "Dead Simple Email",
+    "email": "hello@deadsimple.email"
+  },
+  "description": "Official Dead Simple Email plugin marketplace. Email infrastructure for AI agents.",
+  "plugins": [
+    {
+      "name": "deadsimple-email",
+      "source": "./",
+      "description": "Email API for AI agents. Create agent-owned inboxes, send and receive email, follow threads, and extract verification codes.",
+      "category": "productivity"
+    }
+  ]
+}
