@@ -35,6 +35,10 @@ claude mcp add --transport http deadsimple https://api.deadsimple.email/mcp \
 
 Point a Streamable HTTP client at `https://api.deadsimple.email/mcp` with the header `Authorization: Bearer dse_your_api_key`. Local stdio is also available: `pip install "deadsimple[mcp]"` then `python -m deadsimple.mcp` with `DSE_API_KEY` set.
 
+### OAuth (no key paste)
+
+Clients that support MCP OAuth (Claude, Cursor, grok.com connectors) can connect with no credentials at all: add the server URL, and the 401 challenge walks the client through discovery, dynamic registration, and a consent screen on app.deadsimple.email. Tokens are scoped to inbox and message operations, with no billing or account-admin access.
+
 ## The 14 tools
 
 | Tool | What it does |
