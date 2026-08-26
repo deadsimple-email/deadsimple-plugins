@@ -1,7 +1,11 @@
 {
   "name": "deadsimple-email",
-  "version": "0.1.0",
-  "description": "Email API for AI agents. Create agent-owned inboxes, send and receive email, follow threads, and extract verification codes — 14 tools over one hosted MCP server.",
+  "displayName": "Dead Simple Email",
+  "version": "0.2.0",
+  "minClientVersions": {
+    "cursor": "3.13.0"
+  },
+  "description": "Give your agent its own email address. Create inboxes, send and receive mail, follow threads, and pull verification codes and magic links straight out of signup flows.",
   "author": {
     "name": "Dead Simple Email",
     "email": "hello@deadsimple.email",
@@ -10,15 +14,25 @@
   "homepage": "https://deadsimple.email",
   "repository": "https://github.com/deadsimple-email/deadsimple-plugins",
   "license": "MIT",
-  "keywords": ["email", "inbox", "mcp", "ai-agent", "email-api", "verification-codes", "webhooks"],
-  "logo": "./assets/logo.svg",
+  "logo": "assets/logo.svg",
+  "category": "productivity",
+  "keywords": [
+    "email",
+    "inbox",
+    "mcp",
+    "ai-agent",
+    "email-api",
+    "verification-codes",
+    "otp",
+    "webhooks"
+  ],
+  "tags": [
+    "email",
+    "inbox",
+    "mcp",
+    "verification-codes",
+    "agent-infrastructure"
+  ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
-  "variables": {
-    "DSE_API_KEY": {
-      "type": "string",
-      "description": "Dead Simple Email API key (starts with dse_). Create one free at app.deadsimple.email under Settings > API Keys — 5 inboxes and 5,000 emails/month on the free tier, no card required.",
-      "secret": true
-    }
-  }
+  "mcpServers": "./mcp.json"
 }

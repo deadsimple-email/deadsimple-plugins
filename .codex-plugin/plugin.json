@@ -1,0 +1,44 @@
+{
+  "name": "deadsimple-email",
+  "version": "0.2.0",
+  "description": "Give your agent its own email address. Create inboxes, send and receive mail, follow threads, and pull verification codes and magic links straight out of signup flows.",
+  "author": {
+    "name": "Dead Simple Email",
+    "email": "hello@deadsimple.email",
+    "url": "https://deadsimple.email"
+  },
+  "homepage": "https://deadsimple.email",
+  "repository": "https://github.com/deadsimple-email/deadsimple-plugins",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "inbox",
+    "mcp",
+    "ai-agent",
+    "email-api",
+    "verification-codes",
+    "otp",
+    "webhooks"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Dead Simple Email",
+    "shortDescription": "Email inboxes for AI agents",
+    "longDescription": "Real inboxes your agent owns. Create an address in one call, send and receive mail on it, follow replies as threads, and block until an expected message lands. Purpose-built tools pull one-time codes and confirmation links out of signup and 2FA email, so an agent can register for a service end to end without a human relaying the code.",
+    "developerName": "Dead Simple Email",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://deadsimple.email",
+    "privacyPolicyURL": "https://deadsimple.email/privacy-policy.html",
+    "termsOfServiceURL": "https://deadsimple.email/terms-of-service.html",
+    "defaultPrompt": [
+      "Create an inbox for this project and tell me its address.",
+      "Sign up for that service with a fresh inbox and finish the email verification.",
+      "Check my inbox and summarize anything that needs a reply."
+    ],
+    "brandColor": "#6F9ECF",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
+  }
+}

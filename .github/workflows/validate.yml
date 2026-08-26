@@ -1,0 +1,33 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate plugin
+        run: python3 scripts/validate_plugin.py
+
+      - name: Check the hosted MCP server challenges unauthenticated requests
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.deadsimple.email/mcp \
+            -H 'Content-Type: application/json' \
+            -H 'Accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}')
+          if [ "$code" != "401" ]; then
+            echo "expected 401 challenge from the MCP endpoint, got $code"
+            exit 1
+          fi
+          curl -sf https://api.deadsimple.email/.well-known/oauth-protected-resource/mcp > /dev/null
+          echo "OAuth discovery reachable; the credential-free install path works"

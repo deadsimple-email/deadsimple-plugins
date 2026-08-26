@@ -1,0 +1,34 @@
+# Changelog
+
+## 0.2.0
+
+Marketplace-ready release.
+
+**Cursor manifest**
+- Added `displayName`, `category`, `tags`, and `minClientVersions`, matching the shape official third-party plugins use.
+- Removed the malformed `variables` block. It used a flat map where Cursor expects a JSON Schema object, and it forced an API-key paste that is no longer needed.
+- Points at `mcp.json` at the repo root, the location Cursor's own plugins use.
+
+**Authentication**
+- OAuth by default on every host. The MCP config carries no credential, so an unauthenticated request gets a `401` challenge and the client walks the user through consent. Nothing to paste.
+- API-key configuration is still documented for clients without OAuth support, headless jobs, and CI.
+
+**Skills: 3 to 8**
+- New `verification-codes`: signup, 2FA, and password-reset flows end to end, including the race where a fast provider beats `wait_for_email`.
+- New `agent-email-patterns`, with `references/threat-model.md` and `references/topologies.md`.
+- New `deadsimple-mcp`: connection and auth troubleshooting.
+- New `deadsimple-sdk`, with `references/python.md` and `references/typescript.md`.
+- New `deadsimple-webhooks`, with `references/events.md`.
+- `send-email` gained an explicit authorization matrix and correct guidance for the missing-draft-tool case.
+- `check-inbox` gained the `body` versus `full_body` distinction and honest scope on injection scoring.
+- `manage-inboxes` gained deletion consequences, isolation patterns, and the current plan table.
+
+**Also**
+- Added a Codex manifest with the full `interface` block.
+- Added `scripts/validate_plugin.py` and a CI workflow that runs it.
+- Documented the webhook signature format the server actually sends, and the mismatch with the TypeScript and Go SDK helpers.
+- Documented that the Go SDK is unpublished, rather than implying `go get` works.
+
+## 0.1.0
+
+Initial release: hosted MCP server, three skills, manifests for Cursor, Claude Code, and Open Plugins.

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "deadsimple": {
+      "type": "http",
+      "url": "https://api.deadsimple.email/mcp"
+    }
+  }
+}

@@ -2,10 +2,7 @@
   "mcpServers": {
     "deadsimple": {
       "type": "http",
-      "url": "https://api.deadsimple.email/mcp",
-      "headers": {
-        "Authorization": "Bearer ${DSE_API_KEY}"
-      }
+      "url": "https://api.deadsimple.email/mcp"
     }
   }
 }
