@@ -9,7 +9,7 @@ Three published SDKs, same API underneath. Reach for them when you are writing c
 
 ```bash
 pip install deadsimple-email     # imports as `deadsimple`
-npm install deadsimple-email
+npm install @deadsimple/email
 go get github.com/deadsimple-email/deadsimple-go
 ```
 
@@ -28,7 +28,7 @@ client.messages.send(inbox_id=inbox.inbox_id, to="user@example.com",
 ```
 
 ```typescript
-import { DeadSimple } from "deadsimple-email";
+import { DeadSimple } from "@deadsimple/email";
 const client = new DeadSimple(process.env.DSE_API_KEY!);
 const inbox = await client.inboxes.create({ displayName: "Support Bot" });
 await client.messages.send({ inboxId: inbox.inbox_id, to: "user@example.com",
@@ -83,7 +83,7 @@ Extraction reads the plain-text part of the message and returns the code, any ma
 Each SDK ships a helper that takes the raw body and the request headers, reads whichever signature header the delivery carried, and does the freshness check and constant-time compare:
 
 - Python: `from deadsimple.webhooks import verify_request`
-- TypeScript: `import { verifyRequest } from "deadsimple-email/webhooks"`
+- TypeScript: `import { verifyRequest } from "@deadsimple/email/webhooks"`
 - Go: `deadsimple.VerifyWebhookRequest(body, r.Header, secret, 0)`
 
 Always verify the raw bytes, before parsing. See the `deadsimple-webhooks` skill.

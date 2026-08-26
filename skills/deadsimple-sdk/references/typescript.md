@@ -1,10 +1,10 @@
 # TypeScript SDK reference
 
 ```bash
-npm install deadsimple-email
+npm install @deadsimple/email
 ```
 ```typescript
-import { DeadSimple } from "deadsimple-email";
+import { DeadSimple } from "@deadsimple/email";
 ```
 
 TypeScript-first, zero dependencies, native `fetch` (Node 18+). Ships CJS and ESM.
@@ -109,7 +109,7 @@ If `waitFor` times out, call `client.messages.list(inbox.inbox_id, { direction: 
 **Webhook verification.** Pass the raw body and the headers. `verifyRequest` reads whichever signature header the delivery carried, checks freshness, and compares in constant time. It throws `WebhookVerificationError` with a `code`, so a handler can map it to a 401.
 
 ```typescript
-import { verifyRequest } from "deadsimple-email/webhooks";
+import { verifyRequest } from "@deadsimple/email/webhooks";
 
 app.post("/hooks/dse", (req, res) => {
   try {

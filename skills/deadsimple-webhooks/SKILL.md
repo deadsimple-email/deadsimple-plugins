@@ -60,7 +60,7 @@ verify_request(payload=raw_body, headers=request.headers, secret=signing_secret)
 ```
 
 ```typescript
-import { verifyRequest } from "deadsimple-email/webhooks";
+import { verifyRequest } from "@deadsimple/email/webhooks";
 
 verifyRequest({ payload: rawBody, headers: req.headers, secret: signingSecret });
 ```
