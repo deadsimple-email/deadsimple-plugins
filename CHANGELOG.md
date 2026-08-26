@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+Both problems the 0.2.0 docs flagged as open are now fixed upstream, so the docs describe a working system instead of a workaround.
+
+- **Webhook signatures verify.** The API now sends `X-DSE-Signature: t=<unix>,v1=<hex>` alongside the existing `X-DSE-Webhook-Signature` and `X-DSE-Webhook-Timestamp` headers. Same HMAC, same signed content, two encodings. Every SDK helper already in the field verifies real deliveries as a result. The hand-rolled verification snippets are replaced with `verify_request` / `verifyRequest` / `VerifyWebhookRequest`, each of which reads whichever header is present.
+- **The Go SDK is published.** `go get github.com/deadsimple-email/deadsimple-go` (v0.1.0). Adds `references/go.md`; every snippet in it compiles against the published module.
+- Corrected a wrong claim in `references/python.md`: the Python SDK does ship a verification helper, and always did.
+
 ## 0.2.0
 
 Marketplace-ready release.

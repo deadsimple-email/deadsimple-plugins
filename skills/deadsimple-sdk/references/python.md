@@ -135,18 +135,12 @@ code = result["verification_code"]
 
 The second call covers the case where the provider beat the wait.
 
-**Webhook verification.** There is no Python verify helper. Verify against the raw request body, before any JSON parsing, comparing in constant time:
+**Webhook verification.** Pass the raw request body and the headers. `verify_request` reads whichever signature header the delivery carried, checks freshness, and compares in constant time. It raises `ValidationError` rather than returning False, so a handler can let it propagate to a 401.
 
 ```python
-import hashlib, hmac, time
+from deadsimple.webhooks import verify_request
 
-def verify(raw_body: bytes, headers, secret: str, tolerance: int = 300) -> bool:
-    ts = headers["X-DSE-Webhook-Timestamp"]
-    sent = headers["X-DSE-Webhook-Signature"].removeprefix("sha256=")
-    if abs(time.time() - int(ts)) > tolerance:
-        return False
-    expected = hmac.new(secret.encode(), f"{ts}.".encode() + raw_body, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(expected, sent)
+verify_request(payload=raw_body, headers=request.headers, secret=signing_secret)
 ```
 
-Do not copy the header parsing out of the TypeScript or Go SDK helpers. They parse a `t=,v1=` format that the server does not currently send. See the `deadsimple-webhooks` skill for the wire format the server actually produces.
+Verify the raw bytes, before any JSON parsing. Re-serializing changes the body and the digest will not match. `verify_signature` is still available when you have only the header value; pass `timestamp=` alongside it if that value is the `sha256=` form. See the `deadsimple-webhooks` skill for the wire format.

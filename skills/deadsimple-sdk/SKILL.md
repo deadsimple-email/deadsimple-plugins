@@ -1,22 +1,23 @@
 ---
 name: deadsimple-sdk
-description: Write application code against the Dead Simple Email REST API using the Python or TypeScript SDK. Use when building an email feature into a codebase rather than driving an inbox conversationally, when a task needs something the MCP tools do not expose (attachments, drafts, filters, templates, custom domains, bulk inbox operations, API keys, workspaces), and when generating or reviewing integration code. Do not use for driving the connected MCP server; those tools live in send-email, check-inbox, manage-inboxes, and verification-codes.
+description: Write application code against the Dead Simple Email REST API using the Python, TypeScript, or Go SDK. Use when building an email feature into a codebase rather than driving an inbox conversationally, when a task needs something the MCP tools do not expose (attachments, drafts, filters, templates, custom domains, bulk inbox operations, API keys, workspaces), and when generating or reviewing integration code. Do not use for driving the connected MCP server; those tools live in send-email, check-inbox, manage-inboxes, and verification-codes.
 ---
 
 # SDK integration
 
-Two published SDKs, same API underneath. Reach for them when you are writing code that ships, or when you need a capability the fourteen MCP tools do not cover.
+Three published SDKs, same API underneath. Reach for them when you are writing code that ships, or when you need a capability the fourteen MCP tools do not cover.
 
 ```bash
 pip install deadsimple-email     # imports as `deadsimple`
 npm install deadsimple-email
+go get github.com/deadsimple-email/deadsimple-go
 ```
 
-Load `references/python.md` or `references/typescript.md` for the language you are actually writing. Do not load both.
+Load `references/python.md`, `references/typescript.md`, or `references/go.md` for the language you are actually writing. Do not load more than one.
 
 ## Shape of the client
 
-Both SDKs group the API into services on one client: `inboxes`, `messages`, `threads`, `drafts`, `webhooks`, `domains`, `api_keys`, `workspaces`. Python additionally ships `AsyncDeadSimple` with the same surface.
+All three group the API into services on one client: `inboxes`, `messages`, `threads`, `drafts`, `webhooks`, `domains`, `api_keys`, `workspaces`. Python additionally ships `AsyncDeadSimple` with the same surface; Go takes a `context.Context` on every call.
 
 ```python
 from deadsimple import DeadSimple
@@ -34,7 +35,14 @@ await client.messages.send({ inboxId: inbox.inbox_id, to: "user@example.com",
                              subject: "Hello", textBody: "Sent by an agent." });
 ```
 
-Python uses snake_case arguments; TypeScript uses camelCase options objects. Response fields are snake_case in both, because they come straight off the wire.
+```go
+client := deadsimple.New(os.Getenv("DSE_API_KEY"))
+inbox, err := client.Inboxes.Create(ctx, &deadsimple.CreateInboxParams{DisplayName: "Support Bot"})
+_, err = client.Messages.Send(ctx, inbox.InboxID, &deadsimple.SendMessageParams{
+    To: []string{"user@example.com"}, Subject: "Hello", TextBody: "Sent by an agent."})
+```
+
+Python uses snake_case arguments; TypeScript uses camelCase options objects; Go uses typed `*Params` structs. Response fields are snake_case on the wire in all three.
 
 ## What the SDKs have and MCP does not
 
@@ -70,6 +78,12 @@ The same signup-flow capability the MCP tools expose is available directly:
 
 Extraction reads the plain-text part of the message and returns the code, any magic link, and an expiry description when the sender stated one.
 
-## Not currently published
+## Verifying webhooks
 
-A Go SDK exists in the source tree but is not published, and its module path does not resolve. Do not write `go get` instructions for it. For Go, call the REST API directly against `https://api.deadsimple.email` with `Authorization: Bearer dse_...`.
+Each SDK ships a helper that takes the raw body and the request headers, reads whichever signature header the delivery carried, and does the freshness check and constant-time compare:
+
+- Python: `from deadsimple.webhooks import verify_request`
+- TypeScript: `import { verifyRequest } from "deadsimple-email/webhooks"`
+- Go: `deadsimple.VerifyWebhookRequest(body, r.Header, secret, 0)`
+
+Always verify the raw bytes, before parsing. See the `deadsimple-webhooks` skill.

@@ -106,21 +106,20 @@ const code = msg?.extracted?.verification_code;
 
 If `waitFor` times out, call `client.messages.list(inbox.inbox_id, { direction: "inbound" })` before retrying. `waitFor` only matches mail arriving after the call, so a fast provider can beat it.
 
-**Webhook verification.** The SDK exports `verifySignature` from `deadsimple-email/webhooks`, but it parses a `X-DSE-Signature: t=,v1=` header that the server does not currently send. Until that is reconciled, verify against the headers the server actually sends:
+**Webhook verification.** Pass the raw body and the headers. `verifyRequest` reads whichever signature header the delivery carried, checks freshness, and compares in constant time. It throws `WebhookVerificationError` with a `code`, so a handler can map it to a 401.
 
 ```typescript
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { verifyRequest } from "deadsimple-email/webhooks";
 
-function verify(rawBody: Buffer, headers: Record<string, string>, secret: string, tolerance = 300) {
-  const ts = headers["x-dse-webhook-timestamp"];
-  const sent = (headers["x-dse-webhook-signature"] ?? "").replace(/^sha256=/, "");
-  if (Math.abs(Date.now() / 1000 - Number(ts)) > tolerance) return false;
-  const computed = createHmac("sha256", secret)
-    .update(Buffer.concat([Buffer.from(`${ts}.`), rawBody]))
-    .digest("hex");
-  const a = Buffer.from(computed), b = Buffer.from(sent);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
+app.post("/hooks/dse", (req, res) => {
+  try {
+    verifyRequest({ payload: req.rawBody, headers: req.headers, secret: signingSecret });
+  } catch {
+    return res.sendStatus(401);
+  }
+  res.sendStatus(200);          // return fast, queue the work
+  void enqueue(req.rawBody);
+});
 ```
 
-Verify the raw body before parsing it. See the `deadsimple-webhooks` skill.
+`req.rawBody` matters: mount the body parser so it keeps the raw bytes (`express.json({ verify: (req, _res, buf) => { req.rawBody = buf; } })`). A parsed-and-restringified body will not verify. `verifyRequest` also accepts a fetch `Headers` object, for Hono, Next.js route handlers, and workers. See the `deadsimple-webhooks` skill.

@@ -46,12 +46,37 @@ User-Agent: DeadSimpleEmail-Webhook/1.0
 
 ## Verify every request
 
-The signature is `HMAC-SHA256(signing_secret, "<timestamp>." + raw_body)`, hex encoded, sent as `sha256=<digest>`.
+The signature is `HMAC-SHA256(signing_secret, "<timestamp>." + raw_body)`, hex encoded. It ships in two equivalent forms on every delivery, so a handler can read whichever it prefers:
+
+- `X-DSE-Webhook-Signature: sha256=<digest>`, with the timestamp in `X-DSE-Webhook-Timestamp`
+- `X-DSE-Signature: t=<timestamp>,v1=<digest>`, both in one header
+
+Use the SDK helper. It accepts either form and does the freshness check and the constant-time compare for you.
+
+```python
+from deadsimple.webhooks import verify_request
+
+verify_request(payload=raw_body, headers=request.headers, secret=signing_secret)
+```
+
+```typescript
+import { verifyRequest } from "deadsimple-email/webhooks";
+
+verifyRequest({ payload: rawBody, headers: req.headers, secret: signingSecret });
+```
+
+```go
+err := deadsimple.VerifyWebhookRequest(rawBody, r.Header, signingSecret, 0)
+```
+
+Whatever you use:
 
 1. Read the **raw** body. Verify before parsing JSON; re-serializing changes the bytes and the digest will not match.
-2. Reject when `X-DSE-Webhook-Timestamp` is more than 300 seconds from now. This is what stops replay.
+2. Reject anything more than 300 seconds old. This is what stops replay.
 3. Compare digests in constant time.
 4. Return 2xx only after verification passes. Anything else is a retry.
+
+Verifying by hand is fine too, as long as it is the raw bytes:
 
 ```python
 import hashlib, hmac, time
@@ -64,8 +89,6 @@ def verify(raw_body: bytes, headers, secret: str, tolerance: int = 300) -> bool:
     expected = hmac.new(secret.encode(), f"{ts}.".encode() + raw_body, hashlib.sha256).hexdigest()
     return hmac.compare_digest(expected, sent)
 ```
-
-**Known mismatch.** The TypeScript SDK's `verifySignature` and the Go SDK's `VerifyWebhookSignature` parse an `X-DSE-Signature: t=<ts>,v1=<digest>` header. The server sends `X-DSE-Webhook-Signature: sha256=<digest>` with the timestamp in its own header. The HMAC computation is identical in both; only the header name and encoding differ. Until the SDKs are reconciled, verify with the code above rather than the SDK helper, and do not copy the SDK's parsing.
 
 ## Delivery behavior
 
