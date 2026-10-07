@@ -1,0 +1,51 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "deadsimple-email",
+  "version": "0.3.0",
+  "description": "Give your agent its own email address. Create inboxes, send and receive mail, follow threads, and pull verification codes and magic links straight out of signup flows.",
+  "author": {
+    "name": "Dead Simple Email",
+    "email": "hello@deadsimple.email",
+    "url": "https://deadsimple.email"
+  },
+  "homepage": "https://deadsimple.email",
+  "repository": "https://github.com/deadsimple-email/deadsimple-plugins",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "inbox",
+    "mcp",
+    "ai-agent",
+    "email-api",
+    "verification-codes",
+    "otp",
+    "webhooks"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Dead Simple Email",
+        "shortDescription": "Email inboxes for AI agents",
+        "longDescription": "Real inboxes your agent owns. Create an address in one call, send and receive mail on it, follow replies as threads, and pull one-time codes and confirmation links out of signup and 2FA email so an agent can register for a service end to end. Built for always-on agents like OpenAI dots: give your dot its own address instead of your personal Gmail, and let new mail wake it up through MCP Events, so it acts on a reply the moment it lands instead of checking on a timer.",
+        "developerName": "Dead Simple Email",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://deadsimple.email",
+        "privacyPolicyURL": "https://deadsimple.email/privacy-policy.html",
+        "termsOfServiceURL": "https://deadsimple.email/terms-of-service.html",
+        "defaultPrompt": [
+          "Get your own Dead Simple Email inbox and use it for vendor signups.",
+          "Whenever a new email arrives in your inbox, summarize it and tell me if it needs a reply.",
+          "Sign up for that service with a fresh inbox and finish the email verification.",
+          "Email these three vendors for a quote from your inbox and compare the replies."
+        ],
+        "brandColor": "#6F9ECF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

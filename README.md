@@ -2,9 +2,24 @@
 
 Official plugin for [Dead Simple Email](https://deadsimple.email), the email API for AI agents. It gives your agent an email address it actually owns: real inboxes, real sending, real replies, and the ability to finish a signup flow without a human relaying the code.
 
-Works in Cursor, Grok Bot, Claude Code, Codex, and any other MCP client. One hosted server, nothing to install, nothing to keep running.
+Works in ChatGPT and OpenAI dots, Cursor, Grok Bot, Claude Code, Codex, and any other MCP client. One hosted server, nothing to install, nothing to keep running.
 
 ## Install
+
+### ChatGPT and OpenAI dots
+
+Until the listing in the ChatGPT plugin directory is live, add the hosted server as a custom plugin:
+
+1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins) and select **+**, then **Add custom MCP server**.
+2. Name it `Dead Simple Email` and enter the URL `https://api.deadsimple.email/mcp`.
+3. Choose **OAuth** for authentication. Approve the Dead Simple Email consent screen when it opens.
+4. Select **Create as a plugin**.
+
+Your dot can now use it. Ask: "Get your own Dead Simple Email inbox and use it for vendor signups."
+
+New mail can wake your dot. The server supports MCP Events (`message.received`, `message.bounced`), so you can say "Whenever a new email arrives in your inbox, summarize it and tell me if it needs a reply" and ChatGPT subscribes for you. MCP Events run in dots and in ChatGPT Work chats.
+
+This repo's root `plugin.json` and `mcp.json` are the portable [Agent Plugins](https://agent-plugins.org) package ChatGPT and Codex read; the `dot-email` skill covers running an inbox unattended.
 
 ### Cursor
 
@@ -57,6 +72,7 @@ Reload the window afterwards.
 
 | Surface | Default | Key required |
 |---|---|---|
+| ChatGPT and dots | Hosted MCP with OAuth | No |
 | Cursor | Hosted MCP with OAuth | No |
 | Grok Bot | Hosted MCP with OAuth | No |
 | Claude Code | Hosted MCP with OAuth | No |
@@ -69,7 +85,7 @@ Sign up free at [app.deadsimple.email](https://app.deadsimple.email/signup): 5 i
 
 ## Skills
 
-Eight skills, loaded by the agent when the task calls for them.
+Nine skills, loaded by the agent when the task calls for them.
 
 | Skill | Covers |
 |---|---|
@@ -77,6 +93,7 @@ Eight skills, loaded by the agent when the task calls for them.
 | `check-inbox` | Reading, searching, summarizing, and triaging mail |
 | `manage-inboxes` | Inbox lifecycle, naming and tagging patterns, plan limits |
 | `verification-codes` | Signup, 2FA, and password-reset flows end to end |
+| `dot-email` | An always-on agent's own inbox: signups, approvals, and "when an email arrives" automations with MCP Events |
 | `agent-email-patterns` | Safe topologies and the prompt-injection threat model, with references |
 | `deadsimple-mcp` | Connecting the server and troubleshooting auth |
 | `deadsimple-sdk` | Writing application code, with per-language references |
@@ -123,7 +140,7 @@ The full model lives in `skills/agent-email-patterns/`.
 python3 scripts/validate_plugin.py
 ```
 
-It checks manifest validity across all four hosts, that declared paths resolve, that skill frontmatter is present and well formed, that the two MCP config copies agree, and that versions are in step.
+It checks every manifest (the portable `plugin.json` against the Agent Plugins schema rules, plus the Cursor, Claude, Codex and Open Plugins manifests), that declared paths resolve, that skill frontmatter is present and well formed, that `mcp.json` (portable, `streamable-http`) and `.mcp.json` (`http`, for Claude Code and Cursor) declare the same servers, and that versions are in step.
 
 ## Links
 

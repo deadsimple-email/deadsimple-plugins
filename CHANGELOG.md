@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+ChatGPT and OpenAI dots.
+
+- **Portable Agent Plugins package.** New root `plugin.json` in the [Agent Plugins 1.0.0](https://agent-plugins.org) format, with the ChatGPT listing metadata under `extensions.com.openai.interface`. It validates against the published schema.
+- **Root `mcp.json` is now the portable config** (`$schema`, `"type": "streamable-http"`), because the portable manifest cannot name a path and ChatGPT discovers this file by location. The Cursor manifest now points at `.mcp.json`, the same `"type": "http"` file Claude Code, the Codex overlay and Open Plugins already used. Nothing changes for an installed client: same server, same URL, same OAuth.
+- **New `dot-email` skill**, for always-on agents: give the agent its own inbox, run signups and sends under the dot's approval rules, and set up "when an email arrives" automations with MCP Events (`message.received`, `message.bounced`) instead of polling.
+- **PNG icons.** `assets/icon.png` (512x512) and `assets/logo.png` (1024x1024), rendered from `assets/logo.svg`. ChatGPT and Codex listings expect PNG; the SVG stays for Cursor.
+- **Validator** covers the portable manifest (closed key set, `$schema`, interface fields) and checks the two MCP files declare the same servers instead of requiring identical bytes.
+- README: install steps for ChatGPT and dots.
+
 ## 0.2.1
 
 Both problems the 0.2.0 docs flagged as open are now fixed upstream, so the docs describe a working system instead of a workaround.
