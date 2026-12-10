@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- **`send-email` knows about approval.** On an inbox whose owner requires approval, `send_email` and `reply_to_message` now save a draft and return `pending_approval` instead of failing. The skill tells the agent what that means: say it is waiting in the dashboard, and do not resend.
+
 ## 0.3.1
 
 Documentation caught up with the server.
