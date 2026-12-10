@@ -5,7 +5,7 @@ description: Write application code against the Dead Simple Email REST API using
 
 # SDK integration
 
-Three published SDKs, same API underneath. Reach for them when you are writing code that ships, or when you need a capability the fourteen MCP tools do not cover.
+Three published SDKs, same API underneath. Reach for them when you are writing code that ships, or when you need a capability the MCP tools do not cover.
 
 ```bash
 pip install deadsimple-email     # imports as `deadsimple`

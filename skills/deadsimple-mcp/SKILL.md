@@ -37,7 +37,7 @@ Never commit a key. Read it from the environment, and prefer OAuth wherever the 
 For a fully local setup, or when an environment cannot reach the hosted endpoint:
 
 ```bash
-pip install "deadsimple[mcp]"
+pip install "deadsimple-email[mcp]"
 DSE_API_KEY=dse_your_api_key python -m deadsimple.mcp
 ```
 
@@ -72,6 +72,6 @@ To check the endpoint itself, an unauthenticated request should return `401` wit
 
 ## Tool surface
 
-Fourteen tools: `create_inbox`, `list_inboxes`, `delete_inbox`, `send_email`, `read_messages`, `read_message`, `reply_to_message`, `forward_message`, `wait_for_email`, `get_verification_code`, `get_verification_link`, `list_threads`, `read_thread`, `get_usage`.
+28 tools: `create_inbox`, `list_inboxes`, `list_domains`, `delete_inbox`, `send_email`, `reply_to_message`, `forward_message`, `read_messages`, `read_message`, `list_threads`, `read_thread`, `delete_message`, `delete_thread`, `wait_for_email`, `get_verification_code`, `get_verification_link`, `read_attachment`, `get_attachment_download_url`, `create_attachment_upload`, `list_scheduled_emails`, `cancel_scheduled_email`, `send_calendar_invite`, `cancel_calendar_invite`, `create_calendar_event`, `list_calendar_events`, `get_calendar_feed`, `sign_in_with_inbox`, `get_usage`.
 
-Attachments, drafts, filters, templates, webhooks, custom domains, bulk inbox operations, and workspaces are REST and SDK features rather than MCP tools. See the `deadsimple-sdk` skill.
+Drafts, filters, templates, webhooks, guardrails, custom-domain setup, bulk inbox operations, and workspaces are REST and SDK features rather than MCP tools. See the `deadsimple-sdk` skill.

@@ -1,6 +1,6 @@
 {
   "name": "deadsimple-email",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Give your agent its own email address. Create inboxes, send and receive mail, follow threads, and pull verification codes and magic links straight out of signup flows.",
   "author": {
     "name": "Dead Simple Email",

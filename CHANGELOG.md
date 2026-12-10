@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1
+
+Documentation caught up with the server.
+
+- **28 tools, not fourteen.** The README and the `deadsimple-mcp` skill listed the original fourteen. The hosted server has had attachment, calendar, scheduling, deletion and sign-in tools for a while; the list is now complete.
+- **`check-inbox` no longer says attachments and the injection verdict are out of reach.** `read_attachment` and `get_attachment_download_url` are MCP tools, and the read tools return `injection_risk` and `injection_score`.
+- **Waiting is resumable.** On the hosted server a wait tool returns within about 22 seconds. A timeout result carries a `since` value; calling again with it continues the wait and still returns mail that arrived in between. The `verification-codes` skill used to recommend 120 to 180 second waits, which the hosted endpoint could not serve.
+- **The local install command was wrong.** It is `pip install "deadsimple-email[mcp]"`.
+- **`verification-codes` frontmatter is valid YAML for strict parsers.** The description contained an unquoted colon; it is quoted now, so the skill uploads to claude.ai as well as loading in Claude Code.
+
 ## 0.3.0
 
 ChatGPT and OpenAI dots.

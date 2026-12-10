@@ -56,7 +56,7 @@ grok mcp doctor deadsimple
 
 Point a Streamable HTTP client at `https://api.deadsimple.email/mcp`. Unauthenticated requests return a `401` with a `WWW-Authenticate` challenge, which is what starts the OAuth flow. Clients without OAuth support can send `Authorization: Bearer dse_your_api_key` instead.
 
-For a fully local setup: `pip install "deadsimple[mcp]"`, then run `python -m deadsimple.mcp` with `DSE_API_KEY` set. Same tools.
+For a fully local setup: `pip install "deadsimple-email[mcp]"`, then run `python -m deadsimple.mcp` with `DSE_API_KEY` set. Same tools.
 
 ### Local development on this plugin
 
@@ -103,7 +103,7 @@ Detailed material sits behind `references/` so the agent only loads the language
 
 ## Tools
 
-Fourteen, over one hosted MCP server.
+28, over one hosted MCP server. The ones an agent uses most:
 
 | Tool | What it does |
 |---|---|

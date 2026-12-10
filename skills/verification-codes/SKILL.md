@@ -1,6 +1,6 @@
 ---
 name: verification-codes
-description: Complete email verification, signup, and 2FA flows end to end using a Dead Simple Email inbox. Use whenever a task requires an email address that can actually receive mail and act on it: registering for a service, confirming an address, clicking a magic link, retrieving a one-time code, or resetting a password. Also use when a signup form is blocking on "check your email". Do not use for general reading or triage (check-inbox), composing outbound mail (send-email), or inbox administration (manage-inboxes).
+description: "Complete email verification, signup, and 2FA flows end to end using a Dead Simple Email inbox. Use whenever a task requires an email address that can actually receive mail and act on it: registering for a service, confirming an address, clicking a magic link, retrieving a one-time code, or resetting a password. Also use when a signup form is blocking on \"check your email\". Do not use for general reading or triage (check-inbox), composing outbound mail (send-email), or inbox administration (manage-inboxes)."
 ---
 
 # Verification codes and magic links
@@ -12,9 +12,9 @@ An agent that owns an inbox can finish signup flows without a human relaying cod
 1. **Provision the address before triggering anything.** Call `create_inbox` (or reuse one via `list_inboxes`) and read back the address. The inbox is live the moment it returns, so there is no propagation wait.
 2. **Enter that address in the signup form, then trigger the send.** Do not start waiting before the form is submitted; the wait window starts when you call the tool.
 3. **Wait for the specific artifact you need**, not for "an email":
-   - `get_verification_code(inbox_id, from_contains=, timeout_seconds=)` returns the numeric or alphanumeric code as a string.
-   - `get_verification_link(inbox_id, from_contains=, timeout_seconds=)` returns the confirmation or magic-link URL.
-   - `wait_for_email(inbox_id, from_contains=, subject_contains=, timeout_seconds=)` when you need the whole message.
+   - `get_verification_code(inbox_id, from_contains=, timeout_seconds=, since=)` returns the numeric or alphanumeric code as a string.
+   - `get_verification_link(inbox_id, from_contains=, timeout_seconds=, since=)` returns the confirmation or magic-link URL.
+   - `wait_for_email(inbox_id, from_contains=, subject_contains=, timeout_seconds=, since=)` when you need the whole message.
 4. **Use the artifact immediately.** Codes commonly expire in 5 to 15 minutes, and magic links are frequently single-use.
 
 ## Pick the right tool
@@ -41,9 +41,9 @@ Prefer the extractors over fetching the message and pattern-matching it yourself
 
 ## Timeouts and retries
 
-- Default timeout is 60 seconds. Raise it to 120 to 180 for providers that batch their sending, and say so to the user rather than silently blocking.
-- All three tools only count mail that arrives **after** the call. If the provider was faster than you were, the message is already sitting in the inbox and the wait will time out on an inbox that already holds the code.
-- So a timeout means "nothing new matched in the window", not "the flow failed". Always call `read_messages` before retrying, to catch both the raced message and anything your `from_contains` filter excluded.
+- Default timeout is 60 seconds. On the hosted server one call returns within about 22 seconds whatever you ask for. A result with `status: "timeout"` carries a `since` value: call the same tool again with `since` set to it and the wait resumes, still returning mail that arrived between the two calls. Keep going for two or three minutes for providers that batch their sending, and say so to the user rather than silently blocking.
+- Without `since`, all three tools only count mail that arrives **after** the call. If the provider was faster than you were, the message is already sitting in the inbox and the wait will time out on an inbox that already holds the code.
+- So a first timeout means "nothing new matched in the window", not "the flow failed". Call `read_messages` once before waiting again, to catch both the raced message and anything your `from_contains` filter excluded.
 - Scope `from_contains` to the sending domain (`stripe.com`), not the exact envelope address. Transactional senders vary the local part (`noreply`, `no-reply`, `notifications`) between messages.
 - If a resend is needed, trigger it from the signup form. Calling the extractor again does not cause the provider to resend.
 
