@@ -37,7 +37,7 @@ Call `get_usage` before bulk work rather than discovering a limit mid-run. Limit
 | Plan | Price | Inboxes | Email / month |
 |---|---|---|---|
 | Free | $0 | 5 | 5,000 |
-| Hobby | $5 | 15 | 15,000 |
+| Hobby | $9 | 15 | 15,000 |
 | Pro | $29 | 100 | 100,000 |
 | Scale | $99 | 500 | 500,000 |
 
